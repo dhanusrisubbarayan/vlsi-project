@@ -1,0 +1,36 @@
+Design.sv:
+
+module mux8 (
+  input  logic [7:0] d,
+  input  logic [2:0] sel,
+  output logic       y
+);
+
+  assign y = d[sel];
+
+endmodule
+
+Testbench:
+
+module tb;
+  logic [7:0] d;
+  logic [2:0] sel;
+  logic       y;
+
+  mux8 dut (.*);
+
+  initial begin
+    $dumpfile("wave.vcd");
+    $dumpvars(0, tb);
+
+    d = 8'b1010_1100; // 8-bit test input
+
+    for (int s = 0; s < 8; s++) begin
+      sel = s[2:0];
+      #5;
+      $display("d=%b sel=%0d -> y=%b (exp %b)", d, sel, y, d[sel]);
+    end
+
+    $finish;
+  end
+endmodule
